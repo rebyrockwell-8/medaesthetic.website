@@ -1,0 +1,2461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedAesthetics Australia — Doctor-Led Skin &amp; Laser Clinics | Perth WA</title>
+  <meta
+    name="description"
+    content="Doctor-led cosmetic consultations, advanced laser therapies, and medical-grade facials across 7 Perth and Western Australian clinics, led by Dr Ehsan Jadoon."
+  />
+  <meta property="og:title" content="MedAesthetics Australia — Skin, Laser &amp; Cosmetic Medicine" />
+  <meta
+    property="og:description"
+    content="Experience doctor-led cosmetic consultations, advanced laser therapies, and medical-grade facials across 7 Perth &amp; WA clinic locations."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!--
+    MedAesthetics Australia — Single-File Netlify Prototype
+    Self-contained HTML + CSS (<style>) + minimal vanilla JS (<script>).
+    Ready for direct drag-and-drop deployment on Netlify.
+  -->
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Base Reset
+       ========================================================================== */
+    :root {
+      --bg-page: #fdf2f6;
+      --bg-card: #ffffff;
+      --bg-blush: #fdf2f8;
+      --bg-blush-alt: #fce7f3;
+      --hero-gradient: linear-gradient(135deg, #fce7f0 0%, #f9d2e2 100%);
+      --border-rose: #f5dce5;
+      --border-rose-strong: #f0bfd2;
+      --pink-primary: #ec4899;
+      --pink-hover: #db2777;
+      --text-charcoal: #1f2937;
+      --text-muted: #52434c;
+      --text-rose: #9d174d;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-card: 20px;
+      --radius-hero: 24px;
+      --radius-sm: 16px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 6px 24px rgba(157, 23, 77, 0.05);
+      --shadow-float: 0 12px 32px rgba(219, 39, 119, 0.28);
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-charcoal);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--text-charcoal);
+      line-height: 1.22;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--pink-hover);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    /* ==========================================================================
+       2. Top Header Bar (3-Zone Single Row)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(253, 242, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-rose);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-charcoal);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-charcoal);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--text-rose);
+      border-bottom-color: var(--pink-primary);
+    }
+
+    /* Pill Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      min-height: 42px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .btn-pill:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--pink-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--pink-hover);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text-charcoal);
+      border-color: var(--border-rose-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-blush);
+      border-color: var(--pink-primary);
+      color: var(--text-rose);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      min-height: 38px;
+      font-size: 0.875rem;
+    }
+
+    /* ==========================================================================
+       3. Hero Section
+       ========================================================================== */
+    .hero-wrap {
+      padding-top: 28px;
+      padding-bottom: 16px;
+    }
+
+    .hero-card {
+      background: var(--hero-gradient);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-hero);
+      padding: 52px 48px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--pink-primary);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3.6vw, 3.05rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+      max-width: 18ch;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Right summary panel inside hero (single clean card, no nested card borders) */
+    .hero-overview {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-card);
+      padding: 24px 26px;
+    }
+
+    .hero-overview-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--text-rose);
+      margin-bottom: 14px;
+    }
+
+    .hero-facts {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-facts li {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-rose);
+      font-size: 0.9rem;
+      color: var(--text-charcoal);
+    }
+
+    .hero-facts li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .fact-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-rose);
+      margin-bottom: 2px;
+    }
+
+    /* ==========================================================================
+       4. Card Surface & Section Headers
+       ========================================================================== */
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    }
+
+    .section-desc {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 64ch;
+    }
+
+    /* ==========================================================================
+       5. 7 WA Clinic Locations Strip (#clinics)
+       ========================================================================== */
+    .clinic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .clinic-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-blush);
+      border: 1px solid var(--border-rose);
+      color: var(--text-charcoal);
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .clinic-chip:hover {
+      background-color: var(--bg-blush-alt);
+      color: var(--text-rose);
+      border-color: var(--border-rose-strong);
+    }
+
+    .clinic-chip.is-active {
+      background-color: var(--pink-primary);
+      border-color: var(--pink-primary);
+      color: #ffffff;
+    }
+
+    .clinic-info-bar {
+      background-color: var(--bg-blush);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-sm);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .clinic-detail-name {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-rose);
+      margin-bottom: 4px;
+    }
+
+    .clinic-detail-note {
+      font-size: 0.9rem;
+      color: var(--text-charcoal);
+    }
+
+    .clinic-hours-box {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      border-left: 1px solid var(--border-rose-strong);
+      padding-left: 18px;
+    }
+
+    .clinic-hours-box strong {
+      color: var(--text-charcoal);
+    }
+
+    /* ==========================================================================
+       6. Treatments Catalog (#treatments)
+       ========================================================================== */
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      background-color: var(--bg-blush);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-pill);
+    }
+
+    .filter-tab {
+      min-height: 38px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .filter-tab:hover {
+      color: var(--text-rose);
+    }
+
+    .filter-tab.is-active {
+      background-color: var(--pink-primary);
+      color: #ffffff;
+    }
+
+    .treatments-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-rose);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .treatments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .treatment-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .treatment-card:hover {
+      border-color: var(--border-rose-strong);
+      transform: translateY(-2px);
+    }
+
+    .treatment-card[hidden] {
+      display: none;
+    }
+
+    .treatment-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-rose);
+      margin-bottom: 6px;
+    }
+
+    .treatment-title {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .treatment-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .treatment-specs {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-rose);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.84rem;
+      color: var(--text-charcoal);
+    }
+
+    .treatment-price {
+      font-weight: 700;
+      color: var(--text-rose);
+    }
+
+    /* ==========================================================================
+       7. Consultations, Promotions, Booking & Policies (#booking)
+       ========================================================================== */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .fee-list {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--border-rose);
+    }
+
+    .fee-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-rose);
+    }
+
+    .fee-role {
+      font-weight: 600;
+      color: var(--text-charcoal);
+    }
+
+    .fee-note {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .fee-amount {
+      font-weight: 700;
+      color: var(--text-rose);
+      white-space: nowrap;
+    }
+
+    /* Promotions list */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .promo-item {
+      background-color: var(--bg-blush);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .promo-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-charcoal);
+      margin-bottom: 4px;
+    }
+
+    .promo-offer {
+      font-size: 0.85rem;
+      color: var(--text-rose);
+      font-weight: 600;
+    }
+
+    .promo-footnote {
+      margin-top: 14px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Booking Form */
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-charcoal);
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-rose-strong);
+      background-color: #ffffff;
+      color: var(--text-charcoal);
+      font-size: 0.9rem;
+      transition: border-color var(--transition);
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      border-color: var(--pink-primary);
+      outline: none;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .check-row input {
+      margin-top: 3px;
+      accent-color: var(--pink-primary);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .form-feedback {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .form-feedback.is-success {
+      background-color: var(--bg-blush);
+      border: 1px solid var(--pink-primary);
+      color: var(--text-charcoal);
+    }
+
+    .form-feedback.is-error {
+      background-color: #fff1f2;
+      border: 1px solid #e11d48;
+      color: #881337;
+    }
+
+    /* Policies & Retail Grid */
+    .policies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .policy-block {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-card);
+      padding: 24px;
+    }
+
+    .policy-block h3 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+      color: var(--text-rose);
+    }
+
+    .policy-block p,
+    .policy-block li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .policy-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .retail-link {
+      color: var(--text-rose);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       8. Footer
+       ========================================================================== */
+    .site-footer {
+      margin-top: 28px;
+      padding: 36px 0 92px;
+      border-top: 1px solid var(--border-rose);
+      background-color: #ffffff;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .footer-compliance {
+      background-color: var(--bg-blush);
+      border: 1px solid var(--border-rose);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 0.84rem;
+      color: var(--text-charcoal);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       9. Floating Chat Button & On-Page Clinic Info Assistant Drawer
+       ========================================================================== */
+    .fab-chat {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #ffffff;
+      background-color: var(--pink-primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-float);
+      cursor: pointer;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .fab-chat:hover {
+      background-color: var(--pink-hover);
+      transform: translateY(-2px);
+    }
+
+    .assistant-drawer {
+      position: fixed;
+      right: 24px;
+      bottom: 92px;
+      z-index: 60;
+      width: min(390px, calc(100vw - 32px));
+      height: min(520px, calc(100vh - 120px));
+      background-color: #ffffff;
+      border: 1px solid var(--border-rose-strong);
+      border-radius: var(--radius-card);
+      box-shadow: 0 20px 48px rgba(31, 41, 55, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .assistant-drawer[hidden] {
+      display: none;
+    }
+
+    .assistant-header {
+      background: var(--hero-gradient);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-rose);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .assistant-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--text-charcoal);
+    }
+
+    .assistant-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-rose);
+      font-weight: 600;
+    }
+
+    .assistant-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .assistant-reset {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-rose-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .assistant-reset:hover {
+      color: var(--text-rose);
+      background-color: var(--bg-blush);
+    }
+
+    .assistant-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-rose-strong);
+      background: #ffffff;
+      color: var(--text-charcoal);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .assistant-icon-btn:hover,
+    .assistant-icon-btn.is-active {
+      background-color: var(--bg-blush);
+      color: var(--text-rose);
+      border-color: var(--pink-primary);
+    }
+
+    .assistant-settings-panel {
+      padding: 12px 16px;
+      background-color: var(--bg-blush);
+      border-bottom: 1px solid var(--border-rose);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .assistant-settings-panel[hidden] {
+      display: none;
+    }
+
+    .assistant-settings-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .assistant-key-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 34px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-rose-strong);
+      background-color: #ffffff;
+      color: var(--text-charcoal);
+      font-size: 0.8rem;
+    }
+
+    .assistant-key-btn {
+      min-height: 34px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-rose-strong);
+      background: #ffffff;
+      color: var(--text-charcoal);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .assistant-key-btn.is-save {
+      background-color: var(--pink-primary);
+      border-color: var(--pink-primary);
+      color: #ffffff;
+    }
+
+    .assistant-settings-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: #fffbfc;
+    }
+
+    .chat-bubble {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.875rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-bubble.is-bot {
+      align-self: flex-start;
+      background-color: var(--bg-blush);
+      border: 1px solid var(--border-rose);
+      color: var(--text-charcoal);
+      border-bottom-left-radius: 6px;
+    }
+
+    .chat-bubble.is-user {
+      align-self: flex-end;
+      background-color: var(--pink-primary);
+      color: #ffffff;
+      border-bottom-right-radius: 6px;
+    }
+
+    .chat-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .suggestion-btn {
+      padding: 7px 12px;
+      min-height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-rose-strong);
+      background-color: #ffffff;
+      color: var(--text-rose);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .suggestion-btn:hover {
+      background-color: var(--bg-blush-alt);
+      border-color: var(--pink-primary);
+    }
+
+    .suggestion-btn.is-primary-chip {
+      background-color: var(--bg-blush);
+      color: var(--text-charcoal);
+    }
+
+    .chat-cta-btn {
+      margin-top: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background-color: var(--pink-primary);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .chat-cta-btn:hover {
+      background-color: var(--pink-hover);
+    }
+
+    .chat-input-bar {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-rose);
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-rose-strong);
+      background-color: var(--bg-blush);
+      color: var(--text-charcoal);
+      font-size: 0.875rem;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--pink-primary);
+      background-color: #ffffff;
+    }
+
+    .chat-send-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background-color: var(--pink-primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--transition);
+    }
+
+    .chat-send-btn:hover {
+      background-color: var(--pink-hover);
+    }
+
+    .chat-send-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .chat-bubble.is-typing {
+      color: var(--text-muted);
+      font-style: italic;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .typing-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--pink-primary);
+      opacity: 0.4;
+      animation: typingPulse 1.1s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .typing-dots span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    @keyframes typingPulse {
+      0%, 80%, 100% {
+        opacity: 0.35;
+        transform: translateY(0);
+      }
+      40% {
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+    }
+
+    .chat-bubble.is-error {
+      background-color: #fff1f2;
+      border-color: #fda4af;
+      color: #881337;
+    }
+
+    .assistant-settings-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-rose);
+      letter-spacing: 0.02em;
+    }
+
+    /* ==========================================================================
+       10. Responsive Adjustments & Reduced Motion
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .hero-card,
+      .booking-layout,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .treatments-grid,
+      .policies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .clinic-info-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .clinic-hours-box {
+        border-left: none;
+        border-top: 1px solid var(--border-rose-strong);
+        padding-left: 0;
+        padding-top: 12px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        gap: 12px;
+      }
+
+      .header-right {
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-link {
+        font-size: 0.84rem;
+      }
+
+      .hero-card {
+        padding: 32px 22px;
+      }
+
+      .surface-card {
+        padding: 22px 18px;
+      }
+
+      .treatments-grid,
+      .policies-grid,
+      .promo-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       Top Header Bar
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark">MedAesthetics®</a>
+
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#clinics" class="nav-link">7 WA Clinics</a>
+          <a href="#treatments" class="nav-link">Treatments</a>
+        </nav>
+        <a href="#booking" class="btn-pill btn-primary btn-sm">Book Online</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         Hero Section
+         ====================================================================== -->
+    <section class="hero-wrap">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="hero-badge">Western Australia's Premier Skin &amp; Laser Clinics</span>
+            <h1 class="hero-title">Refined Aesthetic Care, Tailored to Your Skin</h1>
+            <p class="hero-subtitle">
+              Experience doctor-led cosmetic consultations, advanced laser therapies, and medical-grade facials across 7 Perth &amp; WA clinic locations.
+            </p>
+            <div class="hero-actions">
+              <a href="#booking" class="btn-pill btn-primary">Book Appointment Online</a>
+              <button
+                type="button"
+                id="heroAssistantBtn"
+                class="btn-pill btn-secondary"
+                aria-expanded="false"
+                aria-controls="clinicAssistantDrawer"
+              >
+                Open AI Assistant
+              </button>
+            </div>
+          </div>
+
+          <aside class="hero-overview" aria-label="Clinic Governance Summary">
+            <h2 class="hero-overview-title">Doctor-Led Medical Supervision</h2>
+            <ul class="hero-facts">
+              <li>
+                <span class="fact-label">Medical Director</span>
+                Dr Ehsan Jadoon (REG #MED0001586460), supported by registered nurses and dermal clinicians.
+              </li>
+              <li>
+                <span class="fact-label">Head Office &amp; Main Clinic</span>
+                324 Hay Street, Subiaco · Mon–Wed &amp; Fri 9–5, Thu 10–7, Sat 9–1.
+              </li>
+              <li>
+                <span class="fact-label">Consultations &amp; Redemption</span>
+                Dermal Therapist A$50 · Cosmetic Nurse A$100 · Dr Jadoon A$250 (deducted on the day).
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7 Clinic Locations Strip (#clinics)
+         ====================================================================== -->
+    <section id="clinics" class="section">
+      <div class="container">
+        <div class="surface-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">7 Western Australian Clinic Locations</h2>
+              <p class="section-desc">
+                Select a clinic below to view location notes, Subiaco head-office hours, and practitioner supervision details.
+              </p>
+            </div>
+          </div>
+
+          <div class="clinic-chips" role="group" aria-label="Western Australian Clinic Locations">
+            <button type="button" class="clinic-chip is-active" data-clinic="applecross" aria-pressed="true">Applecross</button>
+            <button type="button" class="clinic-chip" data-clinic="subiaco" aria-pressed="false">Subiaco</button>
+            <button type="button" class="clinic-chip" data-clinic="dermaesthetics" aria-pressed="false">DermAesthetics Subiaco</button>
+            <button type="button" class="clinic-chip" data-clinic="duncraig" aria-pressed="false">Duncraig</button>
+            <button type="button" class="clinic-chip" data-clinic="whitford" aria-pressed="false">Westfield Whitford City</button>
+            <button type="button" class="clinic-chip" data-clinic="rockingham" aria-pressed="false">Rockingham</button>
+            <button type="button" class="clinic-chip" data-clinic="butler" aria-pressed="false">Butler</button>
+          </div>
+
+          <div class="clinic-info-bar" aria-live="polite">
+            <div>
+              <div id="clinicSelectedName" class="clinic-detail-name">Applecross (Riseley Precinct)</div>
+              <p id="clinicSelectedNote" class="clinic-detail-note">
+                Southern-suburbs clinic near Riseley Street offering doctor-led cosmetic aesthetics, laser therapies, and dermal skin treatments under Dr Ehsan Jadoon's medical supervision.
+              </p>
+            </div>
+            <div class="clinic-hours-box">
+              <div><strong>Head Office:</strong> 324 Hay Street, Subiaco WA</div>
+              <div class="tabular"><strong>Subiaco Hours:</strong> Mon–Wed/Fri 9–5 · Thu 10–7 · Sat 9–1</div>
+              <div>Other clinics maintain similar weekday hours — contact the clinic for specifics.</div>
+            </div>
+            <div>
+              <button type="button" id="useSelectedClinicBtn" class="btn-pill btn-secondary btn-sm">
+                Select for Booking
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Treatments Catalog (#treatments)
+         ====================================================================== -->
+    <section id="treatments" class="section">
+      <div class="container">
+        <div class="surface-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Clinical Treatment Directory</h2>
+              <p class="section-desc">
+                Verified procedures performed under medical supervision by Dr Ehsan Jadoon, registered nurses, and dermal clinicians.
+              </p>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="Filter treatments by category">
+              <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="doctor">Doctor-Only</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="signature">Signature</button>
+              <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="aesthetics">Aesthetics &amp; Body</button>
+            </div>
+          </div>
+
+          <div class="treatments-meta-bar">
+            <span id="treatmentCountText" class="tabular">Showing 17 clinical treatment categories</span>
+            <span>Individual suitability &amp; prescription pricing assessed at in-person consultation</span>
+          </div>
+
+          <div class="treatments-grid" id="treatmentsGrid">
+            <!-- Doctor-Only Procedures (6) -->
+            <article class="treatment-card" data-category="doctor">
+              <div>
+                <div class="treatment-kicker">Doctor-Only · Dr Ehsan Jadoon</div>
+                <h3 class="treatment-title">Advanced Thread Lift</h3>
+                <p class="treatment-desc">
+                  Dissolvable barbed threads anchored to deep tissue to lift sagging mid-face, jawline, or neck under local anaesthesia.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Session: ~45 min · Swelling ~1 week</span>
+                <span>Results: Immediate, ~2–3 years</span>
+                <span class="treatment-price">~$3,800–$4,500 (depends on threads)</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="doctor">
+              <div>
+                <div class="treatment-kicker">Doctor-Only · Referral Required</div>
+                <h3 class="treatment-title">Earlobe Repair</h3>
+                <p class="treatment-desc">
+                  Surgical correction of torn or stretched earlobes under local anaesthetic. Doctor's referral required for surgical procedures.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Session: 1–2 hrs · Healing ~10–14 days</span>
+                <span>Results: Permanent structural correction</span>
+                <span class="treatment-price">From $600 (one lobe) / ~$1,200 (both)</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="doctor">
+              <div>
+                <div class="treatment-kicker">Doctor-Only · Consult Required</div>
+                <h3 class="treatment-title">Non-Surgical Otoplasty (Ear Pinning)</h3>
+                <p class="treatment-desc">
+                  Concealed sutures placed via small punctures to reposition prominent ears, numbed with local anaesthetic.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Sessions: Usually 1 procedure</span>
+                <span>Results: Long-term ear contouring</span>
+                <span class="treatment-price">One-sided ~$3,000 (consult required)</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="doctor">
+              <div>
+                <div class="treatment-kicker">Doctor-Only · Non-Surgical</div>
+                <h3 class="treatment-title">Non-Surgical Rhinoplasty</h3>
+                <p class="treatment-desc">
+                  Injectable fillers or threads with no incisions to address minor nasal profile irregularities or asymmetry.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Session: 15–30 min (topical numbing)</span>
+                <span>Results: Immediate, typically 6–18 months</span>
+                <span class="treatment-price">Cost by in-person consultation</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="doctor">
+              <div>
+                <div class="treatment-kicker">Doctor-Only · Minor Surgical</div>
+                <h3 class="treatment-title">Piercing Scar Repair</h3>
+                <p class="treatment-desc">
+                  Precision excision of unwanted piercing tracks performed under local anaesthetic for smooth skin closure.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Session: 1 per area (~30–45 min) · Heal 10–14 days</span>
+                <span>Complexity-based surgical plan</span>
+                <span class="treatment-price">~$650–$1,200 depending on complexity</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="doctor">
+              <div>
+                <div class="treatment-kicker">Doctor-Only · Scars &amp; Cellulite</div>
+                <h3 class="treatment-title">Subcision (Acne Scars / Cellulite)</h3>
+                <p class="treatment-desc">
+                  Targeted needle release of tethered fibrous bands beneath depressed acne scars or cellulite dimples.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Sessions: 3–5 (acne scars) / 1–2 (cellulite) · ~30–45 min</span>
+                <span>Downtime: Bruising/swelling ~5–10 days</span>
+                <span class="treatment-price">From ~$500/session · $1,500–$3,500/course</span>
+              </div>
+            </article>
+
+            <!-- Signature Treatments (7) -->
+            <article class="treatment-card" data-category="signature">
+              <div>
+                <div class="treatment-kicker">Signature · Light &amp; Laser</div>
+                <h3 class="treatment-title">BroadBand Light (BBL / Forever Young)</h3>
+                <p class="treatment-desc">
+                  IPL and light-based therapy addressing sun damage, pigmentation, facial redness, and superficial vascular lesions.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Course: Typically 3–6 sessions (weeks apart)</span>
+                <span>Results: Vary by skin type &amp; concern</span>
+                <span class="treatment-price">From ~$300 per session</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="signature">
+              <div>
+                <div class="treatment-kicker">Signature · Ablative Resurfacing</div>
+                <h3 class="treatment-title">Fraxel CO₂ Laser Resurfacing</h3>
+                <p class="treatment-desc">
+                  Ablative fractional laser resurfacing for deeper wrinkles, acne or surgical scars, and uneven skin texture.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Course: Usually 1–3 sessions · Downtime 1–2 wks/session</span>
+                <span>Results: Develop over weeks, ~1–3 years</span>
+                <span class="treatment-price">$2,500 face · up to $3,800 face, neck &amp; chest</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="signature">
+              <div>
+                <div class="treatment-kicker">Signature · Nov–Dec 2026 Promo</div>
+                <h3 class="treatment-title">Hollywood Carbon (Spectra Carbon) Peel</h3>
+                <p class="treatment-desc">
+                  Q-switched 1064 nm laser paired with a carbon mask for dullness, enlarged pores, oiliness, and mild pigmentation.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Course: 3–4 sessions (4–6 wk intervals) · Little-to-no downtime</span>
+                <span>Benefits: ~6–12 months with maintenance</span>
+                <span class="treatment-price">Promo ~$299 (RRP $450)</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="signature">
+              <div>
+                <div class="treatment-kicker">Signature · Precision Laser</div>
+                <h3 class="treatment-title">Laser Mole &amp; Lesion Removal</h3>
+                <p class="treatment-desc">
+                  CO₂ and picosecond lasers to remove benign moles, skin tags, and seborrhoeic keratoses without stitching.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Course: Usually 1 session · Scabbing ~5–7 days</span>
+                <span>Assessed for benign suitability first</span>
+                <span class="treatment-price">From ~$360 first raised lesion (+$50–$150 ea)</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="signature">
+              <div>
+                <div class="treatment-kicker">Signature · Vascular Lasers</div>
+                <h3 class="treatment-title">Spider Veins, Capillaries &amp; Rosacea Lasers</h3>
+                <p class="treatment-desc">
+                  BBL and Nd:YAG vascular laser protocols targeting facial redness, broken capillaries, rosacea, and spider veins.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Spider veins: 15–30 min session</span>
+                <span>Redness/Rosacea: Often 4–6 sessions</span>
+                <span class="treatment-price">~$350–$650 per session (redness/rosacea)</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="signature">
+              <div>
+                <div class="treatment-kicker">Signature · Medical-Grade Facial</div>
+                <h3 class="treatment-title">HydraFacial MD</h3>
+                <p class="treatment-desc">
+                  Vortex-fusion cleansing, exfoliation, and hydration for dullness and congestion; benefits last 3–6 months.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Hydrate &amp; Glow $290 · Illuminate &amp; Glow $440</span>
+                <span>Promo: Free lash serum (~$80 value) w/ Correct &amp; Glow</span>
+                <span class="treatment-price">Correct &amp; Glow $360</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="signature">
+              <div>
+                <div class="treatment-kicker">Signature · Dermal Programs</div>
+                <h3 class="treatment-title">Dermapen, Dermamelan Peel &amp; Healite LED</h3>
+                <p class="treatment-desc">
+                  Dermapen medical needling (optional PRP), Healite LED therapy, and Dermamelan depigmentation (30–60 min mask + 4-month home care).
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Dermamelan peels over 3–5 days</span>
+                <span>Includes 4-month home maintenance kit</span>
+                <span class="treatment-price">Dermamelan from ~$2,000 incl. kit</span>
+              </div>
+            </article>
+
+            <!-- Cosmetic Aesthetics & Body Procedures (4) -->
+            <article class="treatment-card" data-category="aesthetics">
+              <div>
+                <div class="treatment-kicker">Cosmetic Aesthetics · Consult Required</div>
+                <h3 class="treatment-title">Dermal Fillers &amp; Filler Dissolving</h3>
+                <p class="treatment-desc">
+                  Hyaluronic acid fillers for lips, cheeks, chin, jawline, tear troughs, and scars, plus hyaluronidase dissolving under local anaesthetic.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Longevity: ~6–18 months depending on area</span>
+                <span>Prescription pricing not advertised</span>
+                <span class="treatment-price">By in-person medical consultation</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="aesthetics">
+              <div>
+                <div class="treatment-kicker">Cosmetic Aesthetics · Periorbital</div>
+                <h3 class="treatment-title">Under-Eye Rejuvenation</h3>
+                <p class="treatment-desc">
+                  Individualised plan combining tear-trough fillers, Rejuran, PRP, Fraxel, pigment lasers, or PDO threads.
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Longevity: 6–24+ months by modality</span>
+                <span>Nov–Dec Promo: Rejuran Classic $680 (ex-$800)</span>
+                <span class="treatment-price">Rejuran Eyes $595 (from $700)</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="aesthetics">
+              <div>
+                <div class="treatment-kicker">Cosmetic Aesthetics · Medical</div>
+                <h3 class="treatment-title">Botulinum Toxin</h3>
+                <p class="treatment-desc">
+                  Dynamic wrinkle softening, masseter jaw relaxation, and chronic migraine management (offered at MedAesthetics since 2010).
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>Session: Typically 1 visit · Onset ~1 wk</span>
+                <span>Duration: ~3–4 months</span>
+                <span class="treatment-price">From $250 per session</span>
+              </div>
+            </article>
+
+            <article class="treatment-card" data-category="aesthetics">
+              <div>
+                <div class="treatment-kicker">Body &amp; Tightening · Nov–Dec 2026 Promos</div>
+                <h3 class="treatment-title">CoolSculpting®, Thermage® FLX, Venus Legacy &amp; Emsculpt NEO</h3>
+                <p class="treatment-desc">
+                  Non-surgical body contouring and tightening: Thermage FLX (1 visit, 60–90 min, 2–6 mo gradual lift), Venus Legacy (6–8 weekly visits), Emsculpt NEO (4 sessions/area).
+                </p>
+              </div>
+              <div class="treatment-specs tabular">
+                <span>CoolSculpting 2 cycles + Venus Legacy from $1,199</span>
+                <span>Thermage FLX Full Face/Neck/Eyes $2,210 (vs ~$6,200)</span>
+                <span class="treatment-price">Emsculpt NEO 1st $330 (50% off) · 4-pack $1,980</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Consultations, Promotions, Booking & Policies (#booking)
+         ====================================================================== -->
+    <section id="booking" class="section">
+      <div class="container">
+        <div class="booking-layout">
+          <!-- Left Column: Consultation Fees & Nov-Dec 2026 Promotions -->
+          <div class="stack-col">
+            <div class="surface-card">
+              <h2 class="section-title">Consultation Fees &amp; Deposits</h2>
+              <p class="section-desc">
+                Every new cosmetic or surgical plan begins with a dedicated in-person assessment.
+              </p>
+
+              <ul class="fee-list tabular">
+                <li class="fee-row">
+                  <div>
+                    <span class="fee-role">Dermal Therapist Consultation</span>
+                    <span class="fee-note">15–30 minutes · skin analysis, facials, lasers &amp; peels</span>
+                  </div>
+                  <span class="fee-amount">A$50</span>
+                </li>
+                <li class="fee-row">
+                  <div>
+                    <span class="fee-role">Cosmetic Nurse Consultation</span>
+                    <span class="fee-note">Aesthetic plan &amp; clinical suitability review</span>
+                  </div>
+                  <span class="fee-amount">A$100</span>
+                </li>
+                <li class="fee-row">
+                  <div>
+                    <span class="fee-role">Dr Ehsan Jadoon Consultation</span>
+                    <span class="fee-note">Deducted from treatment cost on the same day</span>
+                  </div>
+                  <span class="fee-amount">A$250</span>
+                </li>
+                <li class="fee-row">
+                  <div>
+                    <span class="fee-role">Booking Deposit</span>
+                    <span class="fee-note">Standard bookings $50–$250 · Major body procedures 30%</span>
+                  </div>
+                  <span class="fee-amount">$50–$250 / 30%</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="surface-card">
+              <h2 class="section-title">Nov–Dec 2026 Clinic Promotions</h2>
+              <p class="section-desc">
+                Seasonal pricing across participating WA clinics unless otherwise stated. Terms and clinical suitability apply.
+              </p>
+
+              <div class="promo-grid tabular">
+                <div class="promo-item">
+                  <div class="promo-name">HydraFacial "Correct &amp; Glow"</div>
+                  <div class="promo-offer">$360 + Free Lash Serum (~$80 value)</div>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-name">Hollywood Carbon Peel</div>
+                  <div class="promo-offer">~$299 (RRP $450)</div>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-name">Rejuran Classic &amp; Rejuran Eyes</div>
+                  <div class="promo-offer">Classic $680 (ex-$800) · Eyes $595 (from $700)</div>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-name">Thermage® FLX Full Face, Neck &amp; Eyes</div>
+                  <div class="promo-offer">$2,210 (from ~$6,200)</div>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-name">Emsculpt NEO</div>
+                  <div class="promo-offer">1st session 50% off $330 (vs $660) · Packs ~$1,980</div>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-name">CoolSculpting® + Venus Legacy</div>
+                  <div class="promo-offer">2 cycles + Venus Legacy RF from $1,199</div>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-name">Festive Skincare Offer</div>
+                  <div class="promo-offer">Buy 3 full-size, get 4th (lowest-priced) free</div>
+                </div>
+                <div class="promo-item">
+                  <div class="promo-name">Gift Vouchers &amp; Laser Hair Removal</div>
+                  <div class="promo-offer">Up to $700 voucher bonus (spend $1,000, get $300) · 20% off body LHR (face excluded)</div>
+                </div>
+              </div>
+
+              <p class="promo-footnote">
+                Terms and restrictions apply. No memberships or finance plans are advertised on-site.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Online Booking Request -->
+          <div class="surface-card">
+            <h2 class="section-title">Request a Consultation</h2>
+            <p class="section-desc">
+              Select your preferred Perth/WA clinic and practitioner tier to prepare your appointment enquiry.
+            </p>
+
+            <form id="bookingForm" class="booking-form" novalidate>
+              <div class="form-row">
+                <div class="field-group">
+                  <label class="field-label" for="bookingName">Full Name</label>
+                  <input class="field-input" id="bookingName" name="name" type="text" placeholder="Jane Citizen" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="bookingPhone">Phone Number</label>
+                  <input class="field-input" id="bookingPhone" name="phone" type="tel" placeholder="0400 000 000" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="bookingEmail">Email Address</label>
+                <input class="field-input" id="bookingEmail" name="email" type="email" placeholder="jane@example.com.au" required />
+              </div>
+
+              <div class="form-row">
+                <div class="field-group">
+                  <label class="field-label" for="bookingClinic">Preferred WA Clinic</label>
+                  <select class="field-select" id="bookingClinic" name="clinic">
+                    <option value="Applecross">Applecross</option>
+                    <option value="Subiaco">Subiaco (324 Hay Street)</option>
+                    <option value="DermAesthetics Subiaco">DermAesthetics Subiaco</option>
+                    <option value="Duncraig">Duncraig</option>
+                    <option value="Westfield Whitford City">Westfield Whitford City</option>
+                    <option value="Rockingham">Rockingham</option>
+                    <option value="Butler">Butler</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="bookingPractitioner">Consultation Tier</label>
+                  <select class="field-select" id="bookingPractitioner" name="practitioner">
+                    <option value="Dermal Therapist (A$50 · 15–30 min)">Dermal Therapist — A$50 (15–30 min)</option>
+                    <option value="Cosmetic Nurse (A$100)">Cosmetic Nurse — A$100</option>
+                    <option value="Dr Ehsan Jadoon (A$250 · deducted on day)">Dr Ehsan Jadoon — A$250 (deducted on day)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="bookingTreatment">Treatment or Concern</label>
+                <select class="field-select" id="bookingTreatment" name="treatment">
+                  <option value="General Skin & Laser Consultation">General Skin &amp; Laser Consultation</option>
+                  <option value="Doctor-Only Procedure (Thread Lift / Rhinoplasty / Subcision / Ear)">Doctor-Only Procedure (Thread Lift / Subcision / Ear)</option>
+                  <option value="Fraxel CO2 / BBL / Hollywood Carbon Peel">Fraxel CO₂ / BBL / Hollywood Carbon Peel</option>
+                  <option value="HydraFacial MD / Dermamelan / Dermapen">HydraFacial MD / Dermamelan / Dermapen</option>
+                  <option value="Dermal Fillers / Botulinum Toxin / Rejuran">Dermal Fillers / Botulinum Toxin / Rejuran</option>
+                  <option value="Body Contouring (CoolSculpting / Thermage FLX / Emsculpt NEO)">Body (CoolSculpting / Thermage FLX / Emsculpt NEO)</option>
+                  <option value="Laser Mole Removal / Spider Veins / Hair Removal">Laser Mole Removal / Veins / Body Hair Removal</option>
+                </select>
+              </div>
+
+              <label class="check-row">
+                <input type="checkbox" id="bookingConsent" required />
+                <span>
+                  I acknowledge booking deposits ($50–$250, or 30% for major body procedures), the ≥48-hour cancellation policy, and that treatment suitability is assessed in-person.
+                </span>
+              </label>
+
+              <button type="submit" class="btn-pill btn-primary">Confirm Booking Request</button>
+
+              <div id="bookingFeedback" class="form-feedback" hidden aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Policies, Contraindications & Retail -->
+        <div class="policies-grid">
+          <div class="policy-block">
+            <h3>Cancellation &amp; Refund Policy</h3>
+            <ul class="policy-list tabular">
+              <li>Cancel <strong>≥48 hours</strong> ahead for no charge.</li>
+              <li>Late cancellations or no-shows forfeit the booking deposit.</li>
+              <li>Body procedures cancelled <strong>&lt;3 days</strong> prior incur a 50% fee; surgical procedures carry tiered <strong>50–100%</strong> penalties.</li>
+              <li>No refunds on performed treatments; vouchers and deposits are generally non-transferable.</li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h3>Suitability &amp; Contraindications</h3>
+            <ul class="policy-list">
+              <li>Clinical suitability is assessed in-person during your consultation.</li>
+              <li>Contraindications include pregnancy, active infection, coagulation disorders, or component allergies (e.g., seafood allergy excludes Rejuran).</li>
+              <li>A doctor's referral is required for surgical procedures such as earlobe repair.</li>
+            </ul>
+          </div>
+
+          <div class="policy-block">
+            <h3>Medical-Grade Skincare Retail</h3>
+            <p>
+              Authentic clinical ranges — including <strong>Mediheal</strong>, <strong>PDO threads</strong>, <strong>Rejuran</strong>, <strong>Dermamelan</strong>, <strong>HydraFacial serums</strong>, and <strong>Medik8</strong> — are available in-clinic and online via
+              <a class="retail-link" href="https://myskinsolution.com.au" target="_blank" rel="noopener noreferrer">MySkinSolution (myskinsolution.com.au)</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">MedAesthetics® Australia</div>
+        <p class="footer-meta">
+          <strong>Medaesthetics Australia Pty Ltd (ABN 97 644 021 401)</strong>, led by
+          <strong>Dr Ehsan Jadoon (REG #MED0001586460)</strong>. All procedures are performed under medical supervision by Dr Jadoon and his team of registered nurses and dermal clinicians across 7 Perth &amp; WA clinics. Head Office: 324 Hay Street, Subiaco WA.
+        </p>
+      </div>
+      <div class="footer-compliance">
+        <strong>Medical &amp; Regulatory Notice:</strong> Prescription medications, dermal fillers, and surgical or laser suitability require an in-person consultation with a qualified medical practitioner. Individual results, recovery timelines, and pricing vary following clinical assessment.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       Bottom-Right Floating Chat Button & Verified Info Assistant Drawer
+       ======================================================================== -->
+  <button
+    type="button"
+    id="floatingChatBtn"
+    class="fab-chat"
+    aria-label="Open MedAesthetics clinic info assistant"
+    aria-expanded="false"
+    aria-controls="clinicAssistantDrawer"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <aside
+    id="clinicAssistantDrawer"
+    class="assistant-drawer"
+    role="dialog"
+    aria-label="MedAesthetics AI Receptionist"
+    hidden
+  >
+    <div class="assistant-header">
+      <div>
+        <div class="assistant-title">MedAesthetics AI Receptionist</div>
+        <div id="assistantModeLabel" class="assistant-subtitle">Live Receptionist · 7 WA clinics</div>
+      </div>
+      <div class="assistant-header-actions">
+        <button
+          type="button"
+          id="assistantSettingsBtn"
+          class="assistant-icon-btn"
+          aria-label="Configure n8n Webhook URL"
+          aria-expanded="false"
+          aria-controls="assistantSettingsPanel"
+          title="n8n Webhook Settings"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button type="button" id="resetAssistantBtn" class="assistant-reset">Reset</button>
+        <button type="button" id="closeAssistantBtn" class="assistant-icon-btn" aria-label="Close AI Receptionist">
+          ×
+        </button>
+      </div>
+    </div>
+
+    <form id="assistantSettingsPanel" class="assistant-settings-panel" hidden>
+      <label for="n8nWebhookInput" class="assistant-settings-label">n8n Webhook URL</label>
+      <div class="assistant-settings-row">
+        <input
+          id="n8nWebhookInput"
+          class="assistant-key-input"
+          type="url"
+          placeholder="https://rebyrockwell.app.n8n.cloud/webhook/medaesthetics-chat"
+          aria-label="n8n Webhook URL"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="assistant-key-btn is-save">Save</button>
+        <button type="button" id="resetWebhookBtn" class="assistant-key-btn">Default</button>
+      </div>
+      <div id="webhookStatusNote" class="assistant-settings-note">
+        Using default n8n webhook URL. Saved in localStorage when customised.
+      </div>
+    </form>
+
+    <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+    <form id="chatForm" class="chat-input-bar">
+      <input
+        id="chatInput"
+        class="chat-input"
+        type="text"
+        placeholder="How can I help you?"
+        aria-label="How can I help you?"
+        autocomplete="off"
+      />
+      <button type="submit" id="chatSendBtn" class="chat-send-btn">Send</button>
+    </form>
+  </aside>
+
+  <!-- ========================================================================
+       Minimal Vanilla JavaScript (Zero External Dependencies)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. Clinic Location Chip Selector
+         -------------------------------------------------------------------- */
+      var clinicData = {
+        applecross: {
+          label: 'Applecross',
+          title: 'Applecross (Riseley Precinct)',
+          note: 'Serving Perth’s southern river suburbs near Riseley Street with doctor-led injectables, laser resurfacing, and medical-grade dermal therapies.'
+        },
+        subiaco: {
+          label: 'Subiaco',
+          title: 'Subiaco Head Office — 324 Hay Street',
+          note: 'Flagship clinic and Head Office of Medaesthetics Australia Pty Ltd. Hours: Mon–Wed & Fri 9:00am–5:00pm, Thu 10:00am–7:00pm, Sat 9:00am–1:00pm.'
+        },
+        dermaesthetics: {
+          label: 'DermAesthetics Subiaco',
+          title: 'DermAesthetics Subiaco',
+          note: 'Dedicated dermal clinician and advanced skin-therapy suite in Subiaco offering HydraFacial MD, Dermamelan, Dermapen, and Healite LED programs.'
+        },
+        duncraig: {
+          label: 'Duncraig',
+          title: 'Duncraig Clinic',
+          note: 'Northern suburbs clinic providing personalised cosmetic consultations, BBL/vascular lasers, and clinical skincare under Dr Jadoon’s supervision.'
+        },
+        whitford: {
+          label: 'Westfield Whitford City',
+          title: 'Westfield Whitford City (Hillarys)',
+          note: 'Coastal northern-corridor location at Whitford City / Hillarys for convenient dermal treatments, laser hair removal, and aesthetic consultations.'
+        },
+        rockingham: {
+          label: 'Rockingham',
+          title: 'Rockingham Clinic',
+          note: 'South-coastal WA clinic delivering full-spectrum skin, laser, and doctor-supervised cosmetic medicine closer to Rockingham and Mandurah.'
+        },
+        butler: {
+          label: 'Butler',
+          title: 'Butler Clinic',
+          note: 'Far-northern Perth corridor clinic offering medical-grade facials, laser treatments, and scheduled practitioner consultations.'
+        }
+      };
+
+      var activeClinicKey = 'applecross';
+      var clinicChips = document.querySelectorAll('.clinic-chip');
+      var clinicNameEl = document.getElementById('clinicSelectedName');
+      var clinicNoteEl = document.getElementById('clinicSelectedNote');
+      var bookingClinicSelect = document.getElementById('bookingClinic');
+      var useClinicBtn = document.getElementById('useSelectedClinicBtn');
+
+      clinicChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var key = chip.getAttribute('data-clinic');
+          if (!clinicData[key]) return;
+          activeClinicKey = key;
+
+          clinicChips.forEach(function (btn) {
+            var isMatch = btn === chip;
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          });
+
+          clinicNameEl.textContent = clinicData[key].title;
+          clinicNoteEl.textContent = clinicData[key].note;
+        });
+      });
+
+      useClinicBtn.addEventListener('click', function () {
+        var data = clinicData[activeClinicKey];
+        if (data && bookingClinicSelect) {
+          bookingClinicSelect.value = data.label;
+        }
+        var bookingSection = document.getElementById('booking');
+        if (bookingSection) {
+          bookingSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        var nameInput = document.getElementById('bookingName');
+        if (nameInput) {
+          nameInput.focus({ preventScroll: true });
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         2. Treatment Category Tab Filter
+         -------------------------------------------------------------------- */
+      var filterTabs = document.querySelectorAll('.filter-tab');
+      var treatmentCards = document.querySelectorAll('.treatment-card');
+      var treatmentCountEl = document.getElementById('treatmentCountText');
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+
+          filterTabs.forEach(function (btn) {
+            var active = btn === tab;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+
+          var visibleCount = 0;
+          treatmentCards.forEach(function (card) {
+            var match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.hidden = !match;
+            if (match) visibleCount += 1;
+          });
+
+          var labelMap = {
+            all: 'all clinical treatment categories',
+            doctor: 'Doctor-Only procedures',
+            signature: 'Signature laser & skin treatments',
+            aesthetics: 'Cosmetic Aesthetics & Body procedures'
+          };
+          treatmentCountEl.textContent = 'Showing ' + visibleCount + ' ' + (labelMap[filter] || 'treatments');
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         3. 100% Static Browser-Fetch AI Receptionist (n8n Webhook)
+         -------------------------------------------------------------------- */
+      var DEFAULT_N8N_WEBHOOK_URL = 'https://rebyrockwell.app.n8n.cloud/webhook/medaesthetics-chat';
+      var WEBHOOK_STORAGE_KEY = 'medaesthetics_n8n_webhook_url';
+      var SESSION_STORAGE_KEY = 'medaesthetics_chat_session_id';
+
+      var drawer = document.getElementById('clinicAssistantDrawer');
+      var heroAssistantBtn = document.getElementById('heroAssistantBtn');
+      var floatingChatBtn = document.getElementById('floatingChatBtn');
+      var closeAssistantBtn = document.getElementById('closeAssistantBtn');
+      var resetAssistantBtn = document.getElementById('resetAssistantBtn');
+      var assistantSettingsBtn = document.getElementById('assistantSettingsBtn');
+      var assistantSettingsPanel = document.getElementById('assistantSettingsPanel');
+      var n8nWebhookInput = document.getElementById('n8nWebhookInput');
+      var resetWebhookBtn = document.getElementById('resetWebhookBtn');
+      var webhookStatusNote = document.getElementById('webhookStatusNote');
+      var assistantModeLabel = document.getElementById('assistantModeLabel');
+      var chatMessagesEl = document.getElementById('chatMessages');
+      var chatForm = document.getElementById('chatForm');
+      var chatInput = document.getElementById('chatInput');
+      var chatSendBtn = document.getElementById('chatSendBtn');
+
+      var isSending = false;
+
+      function isValidHttpUrl(rawUrl) {
+        try {
+          var parsed = new URL(String(rawUrl || '').trim());
+          return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function getActiveWebhookUrl() {
+        try {
+          var saved = (localStorage.getItem(WEBHOOK_STORAGE_KEY) || '').trim();
+          if (saved && isValidHttpUrl(saved)) {
+            return saved;
+          }
+        } catch (e) {
+          // Ignore storage access errors
+        }
+        return DEFAULT_N8N_WEBHOOK_URL;
+      }
+
+      function syncWebhookSettingsUI() {
+        var activeUrl = getActiveWebhookUrl();
+        var isCustom = activeUrl !== DEFAULT_N8N_WEBHOOK_URL;
+        n8nWebhookInput.value = activeUrl;
+        assistantModeLabel.textContent = isCustom
+          ? 'Custom n8n Webhook · 7 WA clinics'
+          : 'Live Receptionist · 7 WA clinics';
+        if (!webhookStatusNote.dataset.dirty) {
+          webhookStatusNote.textContent = isCustom
+            ? 'Using custom webhook URL saved in localStorage.'
+            : 'Using default MedAesthetics n8n webhook URL.';
+        }
+      }
+
+      function createSessionId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+          var r = (Math.random() * 16) | 0;
+          var v = c === 'x' ? r : (r & 0x3) | 0x8;
+          return v.toString(16);
+        });
+      }
+
+      function getOrCreateSessionId() {
+        try {
+          var existing = sessionStorage.getItem(SESSION_STORAGE_KEY);
+          if (existing && existing.trim()) {
+            return existing.trim();
+          }
+          var fresh = createSessionId();
+          sessionStorage.setItem(SESSION_STORAGE_KEY, fresh);
+          return fresh;
+        } catch (e) {
+          return createSessionId();
+        }
+      }
+
+      function resetSessionId() {
+        var fresh = createSessionId();
+        try {
+          sessionStorage.setItem(SESSION_STORAGE_KEY, fresh);
+        } catch (e) {
+          // Ignore storage access errors
+        }
+        return fresh;
+      }
+
+      function scrollChatToBottom() {
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      }
+
+      function addBubble(text, sender, extraClass) {
+        var bubble = document.createElement('div');
+        bubble.className =
+          'chat-bubble ' +
+          (sender === 'user' ? 'is-user' : 'is-bot') +
+          (extraClass ? ' ' + extraClass : '');
+        bubble.textContent = text;
+        chatMessagesEl.appendChild(bubble);
+        scrollChatToBottom();
+        return bubble;
+      }
+
+      function addTypingBubble() {
+        var bubble = document.createElement('div');
+        bubble.className = 'chat-bubble is-bot is-typing';
+
+        var label = document.createElement('span');
+        label.textContent = 'Receptionist is typing';
+
+        var dots = document.createElement('span');
+        dots.className = 'typing-dots';
+        dots.setAttribute('aria-hidden', 'true');
+        for (var i = 0; i < 3; i += 1) {
+          dots.appendChild(document.createElement('span'));
+        }
+
+        bubble.appendChild(label);
+        bubble.appendChild(dots);
+        chatMessagesEl.appendChild(bubble);
+        scrollChatToBottom();
+        return bubble;
+      }
+
+      function addQuickStartButtons() {
+        var quickPrompts = [
+          'Treatments & Pricing',
+          'Current Promos',
+          'Book Consultation',
+          'Reschedule Appointment'
+        ];
+
+        var group = document.createElement('div');
+        group.className = 'chat-suggestions';
+
+        quickPrompts.forEach(function (label, index) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggestion-btn' + (index === 2 ? ' is-primary-chip' : '');
+          btn.textContent = label;
+          btn.addEventListener('click', function () {
+            if (isSending) return;
+            group.remove();
+            addBubble(label, 'user');
+            sendMessageToN8n(label);
+          });
+          group.appendChild(btn);
+        });
+
+        chatMessagesEl.appendChild(group);
+        scrollChatToBottom();
+      }
+
+      function extractReplyText(data) {
+        if (typeof data === 'string') {
+          return data.trim();
+        }
+        var target = Array.isArray(data) ? data[0] : data;
+        if (typeof target === 'string') {
+          return target.trim();
+        }
+        if (target && typeof target === 'object') {
+          var candidate =
+            target.reply ||
+            target.output ||
+            target.text ||
+            target.message ||
+            target.response;
+          if (typeof candidate === 'string') {
+            return candidate.trim();
+          }
+          if (target.json && typeof target.json === 'object') {
+            var nested = target.json.reply || target.json.output || target.json.text;
+            if (typeof nested === 'string') {
+              return nested.trim();
+            }
+          }
+        }
+        return '';
+      }
+
+      function sendMessageToN8n(userMessage) {
+        if (isSending) return;
+        isSending = true;
+        chatSendBtn.disabled = true;
+
+        var sessionId = getOrCreateSessionId();
+        var webhookUrl = getActiveWebhookUrl();
+        var typingBubble = addTypingBubble();
+
+        fetch(webhookUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            sessionId: sessionId,
+            message: userMessage
+          })
+        })
+          .then(function (resp) {
+            return resp.text().then(function (rawText) {
+              var parsed = null;
+              if (rawText) {
+                try {
+                  parsed = JSON.parse(rawText);
+                } catch (e) {
+                  parsed = rawText;
+                }
+              }
+
+              if (!resp.ok) {
+                var serverMsg = extractReplyText(parsed);
+                throw new Error(serverMsg || 'Webhook returned HTTP ' + resp.status + '.');
+              }
+
+              return parsed;
+            });
+          })
+          .then(function (payload) {
+            typingBubble.remove();
+            isSending = false;
+            chatSendBtn.disabled = false;
+
+            var replyText = extractReplyText(payload);
+            if (!replyText) {
+              replyText = 'Thank you for your message. Our team will assist you shortly.';
+            }
+            addBubble(replyText, 'bot');
+          })
+          .catch(function (err) {
+            typingBubble.remove();
+            isSending = false;
+            chatSendBtn.disabled = false;
+            addBubble(
+              (err && err.message) ||
+                'Unable to reach the AI Receptionist webhook. Check the n8n URL in the settings gear above.',
+              'bot',
+              'is-error'
+            );
+          });
+      }
+
+      function initChat(shouldResetSession) {
+        if (shouldResetSession) {
+          resetSessionId();
+        } else {
+          getOrCreateSessionId();
+        }
+        isSending = false;
+        chatSendBtn.disabled = false;
+        chatMessagesEl.textContent = '';
+        delete webhookStatusNote.dataset.dirty;
+        syncWebhookSettingsUI();
+
+        addBubble('Hi there — I’m the MedAesthetics AI Receptionist. How can I help you today?', 'bot');
+        addQuickStartButtons();
+      }
+
+      function setDrawerOpen(open) {
+        drawer.hidden = !open;
+        heroAssistantBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        floatingChatBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          chatInput.focus();
+        }
+      }
+
+      initChat(false);
+
+      assistantSettingsBtn.addEventListener('click', function () {
+        var nextHidden = !assistantSettingsPanel.hidden;
+        assistantSettingsPanel.hidden = nextHidden;
+        assistantSettingsBtn.classList.toggle('is-active', !nextHidden);
+        assistantSettingsBtn.setAttribute('aria-expanded', !nextHidden ? 'true' : 'false');
+        if (!nextHidden) {
+          delete webhookStatusNote.dataset.dirty;
+          syncWebhookSettingsUI();
+          n8nWebhookInput.focus();
+          n8nWebhookInput.select();
+        }
+      });
+
+      assistantSettingsPanel.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var nextUrl = n8nWebhookInput.value.trim();
+
+        if (!isValidHttpUrl(nextUrl)) {
+          webhookStatusNote.dataset.dirty = '1';
+          webhookStatusNote.textContent = 'Please enter a valid http:// or https:// webhook URL.';
+          return;
+        }
+
+        try {
+          if (nextUrl === DEFAULT_N8N_WEBHOOK_URL) {
+            localStorage.removeItem(WEBHOOK_STORAGE_KEY);
+            webhookStatusNote.dataset.dirty = '1';
+            webhookStatusNote.textContent = 'Default n8n webhook URL active.';
+          } else {
+            localStorage.setItem(WEBHOOK_STORAGE_KEY, nextUrl);
+            webhookStatusNote.dataset.dirty = '1';
+            webhookStatusNote.textContent = 'Updated n8n webhook URL saved to localStorage.';
+          }
+        } catch (e) {
+          webhookStatusNote.dataset.dirty = '1';
+          webhookStatusNote.textContent = 'Unable to save to localStorage in this browser.';
+        }
+        syncWebhookSettingsUI();
+      });
+
+      resetWebhookBtn.addEventListener('click', function () {
+        try {
+          localStorage.removeItem(WEBHOOK_STORAGE_KEY);
+        } catch (e) {
+          // Ignore
+        }
+        webhookStatusNote.dataset.dirty = '1';
+        webhookStatusNote.textContent = 'Restored default n8n webhook URL.';
+        syncWebhookSettingsUI();
+      });
+
+      heroAssistantBtn.addEventListener('click', function () {
+        setDrawerOpen(drawer.hidden);
+      });
+
+      floatingChatBtn.addEventListener('click', function () {
+        setDrawerOpen(drawer.hidden);
+      });
+
+      closeAssistantBtn.addEventListener('click', function () {
+        setDrawerOpen(false);
+        floatingChatBtn.focus();
+      });
+
+      resetAssistantBtn.addEventListener('click', function () {
+        initChat(true);
+        chatInput.focus();
+      });
+
+      chatForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var userText = chatInput.value.trim();
+        if (!userText || isSending) return;
+        chatInput.value = '';
+        var existingSuggestions = chatMessagesEl.querySelector('.chat-suggestions');
+        if (existingSuggestions) {
+          existingSuggestions.remove();
+        }
+        addBubble(userText, 'user');
+        sendMessageToN8n(userText);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !drawer.hidden) {
+          setDrawerOpen(false);
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         4. Consultation Booking Request Validation
+         -------------------------------------------------------------------- */
+      var bookingForm = document.getElementById('bookingForm');
+      var bookingFeedback = document.getElementById('bookingFeedback');
+
+      bookingForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        var name = document.getElementById('bookingName').value.trim();
+        var phone = document.getElementById('bookingPhone').value.trim();
+        var email = document.getElementById('bookingEmail').value.trim();
+        var clinic = bookingClinicSelect.value;
+        var practitioner = document.getElementById('bookingPractitioner').value;
+        var treatment = document.getElementById('bookingTreatment').value;
+        var consent = document.getElementById('bookingConsent').checked;
+
+        var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        var phoneDigits = phone.replace(/\D/g, '');
+
+        bookingFeedback.className = 'form-feedback';
+        bookingFeedback.textContent = '';
+
+        if (!name || phoneDigits.length < 8 || !emailValid || !consent) {
+          bookingFeedback.classList.add('is-error');
+          bookingFeedback.textContent =
+            'Please enter your full name, a valid phone number (at least 8 digits), a valid email address, and confirm the clinic deposit and consultation policy.';
+          bookingFeedback.hidden = false;
+          return;
+        }
+
+        bookingFeedback.classList.add('is-success');
+        var titleEl = document.createElement('strong');
+        titleEl.textContent = 'Booking Enquiry Prepared for ' + name;
+        var summaryEl = document.createElement('div');
+        summaryEl.textContent = clinic + ' · ' + practitioner + ' · ' + treatment;
+        var noteEl = document.createElement('div');
+        noteEl.textContent =
+          'Confirmation & deposit details ($50–$250, or 30% for major body procedures) will be sent to ' +
+          email +
+          '. Remember ≥48 hours notice is required to reschedule without charge.';
+        bookingFeedback.appendChild(titleEl);
+        bookingFeedback.appendChild(summaryEl);
+        bookingFeedback.appendChild(noteEl);
+        bookingFeedback.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
